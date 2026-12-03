@@ -1,0 +1,3 @@
+{% comment %} Renders the category of include.post as a link, or plain text if it is not in _data/blog.yml. {% endcomment %}
+{% assign _cat = site.data.blog.categories | where: "name", include.post.category | first %}
+{% if _cat %}<a class="blog-category" href="{{ '/blog/category/' | append: _cat.slug | append: '/' | relative_url }}">{{ _cat.name }}</a>{% elsif include.post.category %}<span class="blog-category">{{ include.post.category }}</span>{% endif %}

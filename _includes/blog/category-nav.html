@@ -1,0 +1,14 @@
+{% comment %}
+  Category chips with post counts (empty categories are hidden). Requires `blog_posts` (include blog/published-posts.html first).
+  Usage: include blog/category-nav.html [current="slug"]
+{% endcomment %}
+<nav class="blog-cats" aria-label="Categories">
+  <ul>
+    <li><a class="blog-chip" href="{{ '/blog/' | relative_url }}" data-category=""{% unless include.current %} aria-current="page"{% endunless %}>All <span class="blog-chip__count">{{ blog_posts.size }}</span></a></li>
+    {% for c in site.data.blog.categories %}
+      {% assign _n = blog_posts | where: "category", c.name | size %}
+      {% if _n == 0 and include.current != c.slug %}{% continue %}{% endif %}
+      <li><a class="blog-chip" href="{{ '/blog/category/' | append: c.slug | append: '/' | relative_url }}" data-category="{{ c.slug }}"{% if include.current == c.slug %} aria-current="page"{% endif %}>{{ c.name }} <span class="blog-chip__count">{{ _n }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>

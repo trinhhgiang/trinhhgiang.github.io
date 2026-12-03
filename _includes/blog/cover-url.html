@@ -1,0 +1,18 @@
+{% comment %}
+  Assigns `cover_url` for include.post (empty string when there is no cover).
+  `cover: cover.png`          -> /images/blog/<slug>/cover.png
+  `cover: /images/x.png`      -> used as is (site-relative)
+  `cover: https://...`        -> used as is
+{% endcomment %}
+{% assign cover_url = "" %}
+{% assign _cv = include.post.cover | remove_first: "./" %}
+{% if _cv and _cv != "" %}
+  {% assign _cv_first = _cv | slice: 0 %}
+  {% if _cv contains "://" %}
+    {% assign cover_url = _cv %}
+  {% elsif _cv_first == "/" %}
+    {% assign cover_url = _cv | relative_url %}
+  {% else %}
+    {% assign cover_url = "/images/blog/" | append: include.post.slug | append: "/" | append: _cv | relative_url %}
+  {% endif %}
+{% endif %}

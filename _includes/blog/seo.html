@@ -1,0 +1,55 @@
+{% comment %}
+  Extra metadata for blog pages, included from _includes/seo.html.
+  Kept free of // comments: the compress layout puts inline scripts on one line.
+{% endcomment %}
+{% assign _desc = page.description | default: page.excerpt | default: site.data.blog.description | strip_html | strip_newlines | strip | escape_once %}
+{% if page.layout == "blog-post" %}
+  {% include blog/cover-url.html post=page %}
+  {% if cover_url != "" %}
+    {% if cover_url contains "://" %}{% assign _img = cover_url %}{% else %}{% assign _img = cover_url | absolute_url %}{% endif %}
+  {% elsif site.og_image %}
+    {% assign _img = site.og_image | prepend: "/images/" | absolute_url %}
+  {% endif %}
+  {% assign _author = page.author | default: site.author.name %}
+  <meta property="article:modified_time" content="{{ page.updated | default: page.date | date_to_xmlschema }}">
+  {% if page.category %}<meta property="article:section" content="{{ page.category | escape }}">{% endif %}
+  {% for tag in page.tags %}<meta property="article:tag" content="{{ tag | escape }}">{% endfor %}
+  {% if _img %}
+    <meta property="og:image" content="{{ _img }}">
+    {% if page.cover_alt %}<meta property="og:image:alt" content="{{ page.cover_alt | escape }}">{% endif %}
+  {% endif %}
+  {% unless site.twitter.username %}
+    <meta name="twitter:card" content="{% if _img %}summary_large_image{% else %}summary{% endif %}">
+    <meta name="twitter:title" content="{{ page.title | escape }}">
+    <meta name="twitter:description" content="{{ _desc }}">
+    {% if _img %}<meta name="twitter:image" content="{{ _img }}">{% endif %}
+  {% endunless %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ _desc | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    {% if _img %}"image": {{ _img | jsonify }},{% endif %}
+    {% if page.tags %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+    {% if page.category %}"articleSection": {{ page.category | jsonify }},{% endif %}
+    "author": { "@type": "Person", "name": {{ _author | jsonify }}, "url": {{ "/" | absolute_url | jsonify }} }
+  }
+  </script>
+{% else %}
+  {% unless page.excerpt or site.og_description %}<meta property="og:description" content="{{ _desc }}">{% endunless %}
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {% if page.url == "/blog/" %}"Blog"{% else %}"CollectionPage"{% endif %},
+    "name": {{ page.title | default: site.data.blog.title | jsonify }},
+    "description": {{ _desc | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }}
+  }
+  </script>
+{% endif %}

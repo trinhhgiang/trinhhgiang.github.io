@@ -1,0 +1,9 @@
+{% comment %} Usage: include blog/post-meta.html post=post [updated=true] {% endcomment %}
+<p class="blog-meta">
+  {% include blog/category-link.html post=include.post %}
+  <span class="blog-meta__item"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time></span>
+  {% if include.updated and include.post.updated %}
+    <span class="blog-meta__item">Updated <time datetime="{{ include.post.updated | date_to_xmlschema }}">{{ include.post.updated | date: "%b %-d, %Y" }}</time></span>
+  {% endif %}
+  <span class="blog-meta__item">{% include blog/read-time.html content=include.post.content %}</span>
+</p>

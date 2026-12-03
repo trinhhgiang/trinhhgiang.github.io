@@ -1,0 +1,33 @@
+---
+layout: blog
+---
+{% comment %}
+  Category archive. Each category has a stub page in _pages/blog/category/<slug>.md
+  that sets `blog_category: <slug>`.
+{% endcomment %}
+{% include blog/published-posts.html %}
+{% assign category = site.data.blog.categories | where: "slug", page.blog_category | first %}
+{% assign category_posts = blog_posts | where: "category", category.name %}
+
+<header class="blog-hero blog-hero--compact">
+  <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="{{ '/blog/' | relative_url }}">&larr; Blog</a></nav>
+  <p class="blog-hero__eyebrow">Category</p>
+  <h1 class="blog-hero__title">{{ category.name | default: page.title }}</h1>
+  {% if category.description %}<p class="blog-hero__intro">{{ category.description }}</p>{% endif %}
+</header>
+
+{% include blog/category-nav.html current=page.blog_category %}
+
+<section class="blog-recent" aria-label="Articles in {{ category.name | default: page.title }}">
+  {% if category_posts.size == 0 %}
+    <div class="blog-empty">
+      <p>No articles in this category yet. <a href="{{ '/blog/' | relative_url }}">See all articles</a>.</p>
+    </div>
+  {% else %}
+    <div class="blog-list">
+      {% for post in category_posts %}
+        <div class="blog-list__item">{% include blog/post-card.html post=post heading="h2" %}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
