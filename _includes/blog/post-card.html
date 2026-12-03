@@ -1,0 +1,29 @@
+{% comment %}
+  One post in a list. Usage: include blog/post-card.html post=post [featured=true] [heading="h2"]
+  data-* attributes feed the client-side search in assets/js/blog-index.js.
+{% endcomment %}
+{% assign _pc = include.post %}
+{% assign _h = include.heading | default: "h3" %}
+{% assign _cat = site.data.blog.categories | where: "name", _pc.category | first %}
+{% assign _desc = _pc.description | default: _pc.excerpt | strip_html | strip_newlines | strip %}
+<article class="post-card{% if include.featured %} post-card--featured{% endif %}"
+  data-title="{{ _pc.title | downcase | escape }}"
+  data-desc="{{ _desc | downcase | escape }}"
+  data-category="{% if _cat %}{{ _cat.slug }}{% else %}{{ _pc.category | slugify }}{% endif %}"
+  data-tags="{{ _pc.tags | join: ' | ' | downcase | escape }}">
+  {% if include.featured %}
+    {% include blog/cover-url.html post=_pc %}
+    {% if cover_url != "" %}
+      <a class="post-card__cover" href="{{ _pc.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ cover_url }}" alt="" loading="lazy" decoding="async">
+      </a>
+    {% endif %}
+  {% endif %}
+  <div class="post-card__body">
+    {% if include.featured %}<p class="post-card__kicker">Featured</p>{% endif %}
+    {% include blog/post-meta.html post=_pc %}
+    <{{ _h }} class="post-card__title"><a href="{{ _pc.url | relative_url }}">{{ _pc.title | escape }}</a></{{ _h }}>
+    {% if _desc != "" %}<p class="post-card__desc">{{ _desc | truncate: 240 | escape }}</p>{% endif %}
+    {% include blog/tag-list.html tags=_pc.tags %}
+  </div>
+</article>

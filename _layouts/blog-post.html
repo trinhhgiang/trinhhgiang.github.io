@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% comment %}
+  Article page for posts in _posts/ (and _drafts/ when previewing with --drafts).
+  Enhancements (TOC, progress, copy buttons, callouts, figures) live in assets/js/blog-post.js.
+{% endcomment %}
+{% include blog/published-posts.html %}
+{% include blog/cover-url.html post=page %}
+<div class="blog-progress" aria-hidden="true"><div class="blog-progress__bar"></div></div>
+
+<main id="main-content" class="blog blog-article-page">
+  <article class="blog-article">
+    <header class="blog-article__header">
+      <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="{{ '/blog/' | relative_url }}">&larr; All articles</a></nav>
+      {% if page.draft or page.path contains "_drafts/" %}<p class="blog-draft-badge">Draft &mdash; not published</p>{% endif %}
+      {% include blog/category-link.html post=page %}
+      <h1 class="blog-article__title">{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="blog-article__subtitle">{{ page.description | escape }}</p>{% endif %}
+      <p class="blog-meta blog-article__meta">
+        <span class="blog-meta__item">By <a href="{{ '/' | relative_url }}">{{ page.author | default: site.author.name }}</a></span>
+        <span class="blog-meta__item"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+        {% if page.updated %}<span class="blog-meta__item">Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%B %-d, %Y" }}</time></span>{% endif %}
+        <span class="blog-meta__item">{% include blog/read-time.html content=content %}</span>
+      </p>
+    </header>
+
+    {% if cover_url != "" %}
+      <figure class="blog-article__cover">
+        <img src="{{ cover_url }}" alt="{{ page.cover_alt | default: '' | escape }}" fetchpriority="high">
+      </figure>
+    {% endif %}
+
+    <div class="blog-article__layout">
+      <aside class="blog-toc" aria-labelledby="toc-title" hidden>
+        <details class="blog-toc__details" open>
+          <summary id="toc-title">On this page</summary>
+          <nav class="blog-toc__nav" aria-labelledby="toc-title"></nav>
+        </details>
+      </aside>
+
+      <div class="blog-content" id="article-content">
+        {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}
+      </div>
+    </div>
+
+    <footer class="blog-article__footer">
+      {% include blog/tag-list.html tags=page.tags %}
+      {% if page.share != false %}{% include blog/share.html %}{% endif %}
+      {% include blog/author.html %}
+
+      {% if page.previous or page.next %}
+      <nav class="blog-pager" aria-label="More articles">
+        {% if page.previous %}
+          <a class="blog-pager__link blog-pager__link--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+            <span class="blog-pager__label">Previous</span>
+            <span class="blog-pager__title">{{ page.previous.title | escape }}</span>
+          </a>
+        {% endif %}
+        {% if page.next %}
+          <a class="blog-pager__link blog-pager__link--next" href="{{ page.next.url | relative_url }}" rel="next">
+            <span class="blog-pager__label">Next</span>
+            <span class="blog-pager__title">{{ page.next.title | escape }}</span>
+          </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </footer>
+  </article>
+
+  {% include blog/related.html post=page %}
+
+  <p class="blog-back"><a href="{{ '/blog/' | relative_url }}">&larr; Back to all articles</a></p>
+
+  <dialog class="blog-lightbox" aria-label="Enlarged image">
+    <form method="dialog"><button class="blog-lightbox__close" aria-label="Close image">&times;</button></form>
+    <img alt="">
+  </dialog>
+</main>
+<script defer src="{{ '/assets/js/blog-post.js' | relative_url }}"></script>

@@ -1,0 +1,15 @@
+{% comment %}
+  Author card. The full profile lives on the home page; this only links to it.
+  `author:` in front matter overrides the name; everything else comes from site.author.
+{% endcomment %}
+{% assign _name = page.author | default: site.author.name %}
+<aside class="blog-author" aria-label="About the author">
+  {% if site.author.avatar %}
+    {% assign _first = site.author.avatar | slice: 0, 4 %}
+    <img class="blog-author__avatar" src="{% if _first == 'http' %}{{ site.author.avatar }}{% else %}{{ '/images/' | append: site.author.avatar | relative_url }}{% endif %}" alt="" width="56" height="56" loading="lazy">
+  {% endif %}
+  <div>
+    <p class="blog-author__name"><a href="{{ '/' | relative_url }}">{{ _name }}</a></p>
+    {% if site.author.bio %}<p class="blog-author__bio">{{ site.author.bio }}</p>{% endif %}
+  </div>
+</aside>

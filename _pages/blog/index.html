@@ -1,0 +1,59 @@
+---
+layout: blog
+title: "Blog"
+permalink: /blog/
+description: "Technical writing on AI engineering: LLMs, agents, retrieval, speech, and the systems that run them in production."
+redirect_from:
+  - /year-archive/
+  - /wordpress/blog-posts/
+---
+{% include blog/published-posts.html %}
+{% assign featured = blog_posts | where: "featured", true | first | default: blog_posts.first %}
+
+<header class="blog-hero">
+  <p class="blog-hero__eyebrow">Blog</p>
+  <h1 class="blog-hero__title">Engineering notes on AI systems</h1>
+  <p class="blog-hero__intro">{{ site.data.blog.intro }}</p>
+  <p class="blog-hero__links">
+    <a href="{{ '/blog/tags/' | relative_url }}">Browse tags</a>
+    <a href="{{ '/feed.xml' | relative_url }}"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+  </p>
+</header>
+
+{% if blog_posts.size == 0 %}
+  <section class="blog-empty">
+    <h2>No articles yet</h2>
+    <p>The first articles are being researched and reviewed. Subscribe to the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a> to get them when they are published.</p>
+  </section>
+{% else %}
+  <div class="blog-tools" role="search">
+    <label class="blog-search" for="blog-search-input">
+      <span class="visually-hidden">Search articles</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="blog-search-input" type="search" placeholder="Search articles, topics, tags…" autocomplete="off" aria-describedby="blog-search-hint" aria-controls="blog-list">
+      <kbd class="blog-search__kbd" id="blog-search-hint" aria-label="Press slash to search">/</kbd>
+    </label>
+    {% include blog/category-nav.html %}
+  </div>
+
+  <section class="blog-featured" aria-labelledby="featured-title" data-featured-section>
+    <h2 id="featured-title" class="visually-hidden">Featured article</h2>
+    {% include blog/post-card.html post=featured featured=true heading="h3" %}
+  </section>
+
+  <section class="blog-recent" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="blog-section-title">Latest articles</h2>
+    <p class="blog-status" role="status" aria-live="polite"></p>
+    <div class="blog-list" id="blog-list" data-page-size="{{ site.data.blog.page_size | default: 10 }}">
+      {% for post in blog_posts %}
+        <div class="blog-list__item"{% if post.url == featured.url %} data-is-featured{% endif %}>
+          {% include blog/post-card.html post=post %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="blog-noresults" hidden>
+      <p><strong>No articles match your search.</strong> Try a different keyword or <button type="button" class="blog-linkbtn" data-reset>clear the filters</button>.</p>
+    </div>
+    <button type="button" class="blog-more" hidden>Show more articles</button>
+  </section>
+{% endif %}

@@ -1,0 +1,31 @@
+# Blog settings and taxonomy.
+# Posts reference a category by its `name` in front matter (`category: "AI Agents"`).
+# Keep this list short: adding a category also needs a stub page in _pages/blog/category/.
+
+title: "Blog"
+description: "Technical writing on AI engineering: LLMs, agents, retrieval, speech, and the systems that run them in production."
+intro: >-
+  Notes on building AI systems that hold up in production: how LLMs, agents and
+  protocols actually work, what breaks, and what I learned from experiments.
+words_per_minute: 200
+page_size: 10
+
+categories:
+  - name: "AI Agents"
+    slug: ai-agents
+    description: "Agent architectures, multi-agent systems, and protocols such as A2A and MCP."
+  - name: "LLMs & Generative AI"
+    slug: llms-generative-ai
+    description: "How large language models work, and how to prompt, evaluate and optimize them."
+  - name: "NLP & Speech AI"
+    slug: nlp-speech-ai
+    description: "Natural language processing, ASR/STT, TTS and machine translation."
+  - name: "AI Engineering"
+    slug: ai-engineering
+    description: "RAG, evaluation, MLOps and the infrastructure around models."
+  - name: "System Architecture"
+    slug: system-architecture
+    description: "Designing reliable, observable software systems around AI components."
+  - name: "Research & Experiments"
+    slug: research-experiments
+    description: "Hands-on experiments, benchmarks and paper notes."

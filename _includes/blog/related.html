@@ -1,0 +1,38 @@
+{% comment %}
+  Up to 3 related posts: same category first, then posts sharing at least one tag.
+  Requires `blog_posts`. Usage: include blog/related.html post=page
+{% endcomment %}
+{% assign _related = "" | split: "" %}
+{% assign _seen = include.post.url | append: "|" %}
+{% for p in blog_posts %}
+  {% if _related.size >= 3 %}{% break %}{% endif %}
+  {% if p.category == include.post.category %}
+    {% assign _key = p.url | append: "|" %}
+    {% unless _seen contains _key %}
+      {% assign _related = _related | push: p %}
+      {% assign _seen = _seen | append: _key %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% for p in blog_posts %}
+  {% if _related.size >= 3 %}{% break %}{% endif %}
+  {% assign _key = p.url | append: "|" %}
+  {% if _seen contains _key %}{% continue %}{% endif %}
+  {% for t in p.tags %}
+    {% if include.post.tags contains t %}
+      {% assign _related = _related | push: p %}
+      {% assign _seen = _seen | append: _key %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if _related.size > 0 %}
+<section class="blog-related" aria-labelledby="related-title">
+  <h2 id="related-title" class="blog-section-title">Related articles</h2>
+  <div class="blog-related__list">
+    {% for p in _related %}
+      {% include blog/post-card.html post=p %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

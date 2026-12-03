@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% comment %}
+  Wrapper for blog listing pages (index, category, tags). Full width, no profile sidebar.
+{% endcomment %}
+<main id="main-content" class="blog blog-listing">
+  {{ content }}
+</main>
+<script defer src="{{ '/assets/js/blog-index.js' | relative_url }}"></script>

@@ -1,0 +1,10 @@
+{% comment %}
+  Assigns `blog_posts`: the posts to list, newest first.
+  Production (GitHub Pages builds with JEKYLL_ENV=production) hides anything marked `draft: true`;
+  local previews show them so drafts in _drafts/ can be checked with `--drafts`.
+{% endcomment %}
+{% if jekyll.environment == "production" %}
+  {% assign blog_posts = site.posts | where_exp: "p", "p.draft != true" %}
+{% else %}
+  {% assign blog_posts = site.posts %}
+{% endif %}

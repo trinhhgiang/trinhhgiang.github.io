@@ -1,0 +1,6 @@
+{% comment %} Usage: include blog/read-time.html content=post.content {% endcomment %}
+{% assign _rt_words = include.content | strip_html | number_of_words %}
+{% assign _rt_wpm = site.data.blog.words_per_minute | default: 200 %}
+{% assign _rt_min = _rt_words | plus: _rt_wpm | minus: 1 | divided_by: _rt_wpm %}
+{% if _rt_min < 1 %}{% assign _rt_min = 1 %}{% endif %}
+{{ _rt_min }} min read

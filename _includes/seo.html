@@ -145,3 +145,6 @@
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% endif %}
 <!-- end Open Graph protocol -->
+{% if page.layout == "blog" or page.layout == "blog-post" or page.layout == "blog-category" %}
+  {% include blog/seo.html %}
+{% endif %}
